@@ -23,21 +23,29 @@ fi
 classname="$1"
 shift
 
-verbose=false
+verbose_compile=false
+verbose_run=false
 
 for arg in "$@"; do
     if [ "$arg" = "-c" ]; then
-        verbose=true
+        verbose_compile=true
+    elif [ "$arg" = "-r" ]; then
+        verbose_run=true
     else
         echo "ないです"
         exit 1
     fi
 done
 
-if $verbose; then
+if $verbose_compile; then
     for file in *.java; do
       javac "$file"
     done
 fi
 
+if $verbose_run; then
+  java "$classname"
+fi
+
 java "$classname" | xclip -selection clipboard 
+echo "出力結果をコピーしました"
