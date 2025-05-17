@@ -1,0 +1,43 @@
+# !/bin/sh
+
+show_help() {
+  echo "Usage: $0 classname [-c]"
+  echo
+  echo "Options:"
+  echo "  -c        Compile all *.java files before running"
+  echo "  --help    Show this help message and exit"
+}
+
+for arg in "$@"; do
+  if [ "$arg" = "--help" ]; then
+    show_help
+    exit 0
+  fi
+done
+
+if [ -z "$1" ]; then
+    echo "ファイルとは"
+    exit 1
+fi
+
+classname="$1"
+shift
+
+verbose=false
+
+for arg in "$@"; do
+    if [ "$arg" = "-c" ]; then
+        verbose=true
+    else
+        echo "ないです"
+        exit 1
+    fi
+done
+
+if $verbose; then
+    for file in *.java; do
+      javac "$file"
+    done
+fi
+
+java "$classname" | xclip -selection clipboard 
